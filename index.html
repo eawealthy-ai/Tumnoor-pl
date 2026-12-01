@@ -1583,8 +1583,8 @@ async function histExport(kind){
 }
 $('histClear').onclick=()=>{histSel.clear();$('histOut').innerHTML='';renderStrip()};
 $('hAddRange').onclick=()=>{let f=$('hFrom').value,t=$('hTo').value;if(!f||!t){toast('เลือกวันที่ให้ครบ');return}if(f>t)[f,t]=[t,f];if(t>today())t=today();
-  let n=0;for(let x=new Date(f+'T00:00:00');isoOf(x)<=t&&n<93;x.setDate(x.getDate()+1),n++)histSel.add(isoOf(x));
-  if(n>=93)toast('เลือกได้สูงสุดครั้งละ 93 วัน');renderStrip()};
+  histSel.clear();let n=0;for(let x=new Date(f+'T00:00:00');isoOf(x)<=t&&n<93;x.setDate(x.getDate()+1),n++)histSel.add(isoOf(x));
+  if(n>=93)toast('เลือกได้สูงสุดครั้งละ 93 วัน');renderStrip();if(db&&histSel.size)$('histShow').click()};
 $('histShow').onclick=async()=>{
   if(!db||!histSel.size)return;const b=$('histShow');b.disabled=true;$('histOut').innerHTML='<p class="sub">กำลังโหลด…</p>';
   const dates=[...histSel].sort();
