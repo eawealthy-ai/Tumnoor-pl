@@ -2772,8 +2772,7 @@ async function pcMonthJpg(ym,btn){
     try{await document.fonts.ready}catch(e){}
     const neg=v=>v<0?' class="neg"':'';
     const rows=P.map(p=>{const amt=r.dist*num(p.share)/100,pd=paid[p.id];
-      return `<tr><td class="tx"><b>${escH(p.name||'-')}</b></td><td>${num(p.share)}%</td><td><b>${fmt(amt)}</b></td><td class="st">${amt>0?(pd?'จ่ายแล้ว '+dmy(pd):'ยังไม่จ่าย'):'–'}</td></tr>`
-        +(p.subs||[]).map(s=>`<tr class="sub"><td class="tx">&nbsp;&nbsp;↳ ${escH(s.name)}</td><td>${num(s.pct)}% ของ ${escH(p.name||'')}</td><td>${fmt(amt*num(s.pct)/100)}</td><td></td></tr>`).join('')}).join('');
+      return `<tr><td class="tx"><b>${escH(p.name||'-')}</b></td><td>${num(p.share)}%</td><td><b>${fmt(amt)}</b></td><td class="st">${amt>0?(pd?'จ่ายแล้ว '+dmy(pd):'ยังไม่จ่าย'):'–'}</td></tr>`}).join('');
     const el=document.createElement('div');el.className='rep dv';
     el.innerHTML=`<header><div><h1>ร้านตำนัว</h1><div class="rs">สรุปปันผลหุ้นส่วน</div></div><div class="rs"><b style="font-size:16px;color:#1d2a1f">${monLabel(ym)}</b>${r.running?' (เดือนนี้ยังไม่จบ)':''}</div></header>
       <div class="dvk">
